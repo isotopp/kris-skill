@@ -1,42 +1,144 @@
 ---
 name: specialization-workflow
-description: Plan and implement a repository epic through committed user stories, reviews, tickets, and TDD-sized code tickets. Use when the user asks to follow the specialization workflow, start or plan an epic, turn an epic into tickets, or implement an epic under this workflow. Do not use for an explicitly scoped ad-hoc experiment, debugging task, or fix.
+description: Orchestrate repository epic planning, including sessions using grill-me or grill-with-docs, through approved user stories and dependency-mapped tickets, then implement in parallel git worktrees. Use when asked to follow the specialization workflow, plan an epic, turn an epic into tickets, or implement an epic under this workflow. Excludes unrelated grilling, scoped experiments, debugging tasks, and ad-hoc fixes.
 ---
 
 # Specialization workflow
 
-Use `developer/<YYYY-MM-DD>-<epic-slug>/` for one epic. Do not modify
-artifacts belonging to another epic or user story.
+This workflow owns artifact locations, user stories, and approval when composing
+with grilling skills. It governs the selected repository epic; unrelated
+grilling, scoped debugging, ad-hoc fixes, and experiments bypass it.
 
-An explicit scoped request for debugging, an ad-hoc fix, or an experiment
-bypasses this workflow. Otherwise, do not write implementation code outside
-the steps below.
+## Epic and artifacts
 
-## 1. User story
+All paths are relative to the repository root. Reuse the epic identified by the
+conversation or existing work. For a new initiative, create
+`developer/<YYYY-MM-DD>-<epic-slug>/`. If several epics are plausible, ask which
+one; the newest directory alone does not identify the current epic.
 
-Create the epic directory and write structured user stories in
-`user-stories.md`. Put relevant reviews there too, such as
-`security-review.md` or `refactoring-review.md`.
+```text
+developer/
+├── GLOSSARY.md
+└── YYYY-MM-DD-epic-slug/
+    ├── user-stories.md
+    ├── tickets.md
+    ├── adr/
+    │   └── 0001-decision-title.md
+    └── …reviews…
+```
+
+Keep planning artifacts within the selected epic, except the shared project
+glossary at `developer/GLOSSARY.md`. These paths override `domain-modeling`'s
+default output paths during this workflow. Discover and reference existing
+glossaries and ADRs rather than duplicating or moving them. Later epics reference
+earlier ADRs when relevant.
+
+## Grilling entry points
+
+When `grill-me` or `grill-with-docs` is used for repository epic planning, apply
+this workflow alongside it. Select the epic before generating artifacts.
+Preserve the selected skill's interview process. Both entry points lead to
+`user-stories.md`; `grill-with-docs` also maintains the glossary and records ADRs
+in the locations above as decisions warrant them.
+
+Once the interview reaches shared understanding and the user confirms it,
+turn the agreed results into the complete user-story draft described below.
+Reference relevant glossary terms and ADRs. Present the draft for whole-set
+approval: confirming shared understanding does not approve an unseen document.
+
+## Planning and approval
+
+Approve user stories and tickets as whole sets, never one item at a time. If the
+user requests reconsideration, revise and present the whole set again. Obtain
+approval before committing each set.
+
+Give stories and tickets stable IDs unique within the epic, such as `US-01` and
+`T-01`. Qualify IDs with the epic slug outside its directory. Keep IDs when
+reordering; retire removed IDs rather than reuse them.
+
+Acceptance criteria state each item's required outcomes. The definition of done
+states completion requirements: evidence that those criteria hold, passing
+verification, and successful integration. State shared requirements once and
+add item-specific evidence where needed.
+
+Assume a TDD skill is available. Use the environment's chosen skill during story
+planning, ticket planning, and code implementation; require no particular provider.
+Documentation, research, and configuration work requires no tests; define
+appropriate non-test verification instead.
+
+In both `user-stories.md` and `tickets.md`, include these sections only when
+non-empty:
+
+- **Open questions:** Unresolved decisions and requests for missing context or
+  better tooling. Propose an answer with a short reason for each question so the
+  user can approve or correct it. If evidence is insufficient, state what is
+  missing. Resolve questions that affect scope, acceptance criteria, or
+  dependencies before approval.
+- **Notes:** Assumptions, concerns, and suggestions. Challenge faulty premises,
+  recommend better practices, and propose changes to tooling or project context.
+  Suggestions become scope only through approval.
+
+## 1. User stories
+
+Create the epic directory and write user stories with IDs, clear outcomes, and
+acceptance criteria in `user-stories.md`. Use the available TDD skill to suggest
+behavior-level acceptance tests as completion evidence for code stories. Leave
+detailed test cases for ticket planning. Put relevant reviews there too, such as
+`security-review.md` or `refactoring-review.md`. Obtain approval of the whole story
+set, then commit the stories and supporting artifacts from this planning session
+before creating tickets.
 
 ## 2. Tickets
 
-Commit the epic's relevant user-story and review artifacts before creating
-`tickets.md`. Develop actionable tickets in implementation order from those artifacts.
+Derive `tickets.md` from the approved stories and reviews. Give each ticket a
+stable ID, one coherent outcome, acceptance criteria, and explicit prerequisite
+ticket IDs or `none`. Reference stories by ID and order prerequisites first.
+Keep each ticket small enough to implement and review on its own, but complete
+enough to deliver its stated outcome. Identify shared-code conflicts separately
+from dependencies so independent tickets can run safely in parallel.
 
-Use TDD thinking here: state observable behavior and the public interface each
-ticket must cover, not implementation steps. Obtain user approval of the
-ticket and behavior plan, then commit `tickets.md` before implementation.
+For code tickets, use the available TDD skill to define observable behavior,
+the public interface to cover, and concrete completion evidence: the behaviors
+tests must establish and the relevant checks. Saying only "follow TDD" is
+insufficient. Each ticket's definition of done includes verification of the
+merged result, following the integration steps below.
+
+Obtain approval of the whole ticket and verification plan, then commit
+`tickets.md` before implementation.
 
 ## 3. Implementation
 
-Implement tickets in order. For each ticket, use the TDD skill:
+Use an epic integration branch. Dispatch independent, ready tickets to parallel
+agents, each in its own git worktree and branch based on the current integration
+branch. A ticket is ready when its prerequisites have merged and passed checks.
+Serialize tickets with shared-code conflicts. Give each agent its approved
+ticket, relevant context, acceptance criteria, and verification requirements.
 
-1. Write one behavior-focused failing test.
-2. Write the minimum code to make it pass.
-3. Repeat one behavior at a time; refactor only while green.
-4. Run the required project checks.
-5. Commit the completed ticket with the `git-commit` skill before starting the
-   next ticket.
+For code tickets, follow the available TDD skill. Run the required project
+checks; for documentation, research, and configuration tickets, perform the
+planned non-test verification without adding or running tests for those tickets.
+Commit each completed ticket using the `git-commit` skill.
 
-If implementation reveals new scope, return to `tickets.md`, obtain approval,
-commit the updated ticket plan, then resume.
+Merge green tickets into the integration branch one at a time. Resolve conflicts
+and verify the merged result with the relevant checks before treating a ticket
+as complete or releasing its dependents. If integration fails, repair it before
+merging more work; retain the ticket's worktree and branch until checks pass.
+
+After a successful merge and verification, delete that ticket's worktree and
+branch without archiving either. Limit cleanup to worktrees and branches created
+for this workflow, and preserve any unmerged work. Record ticket status and merge
+commits in `tickets.md`.
+
+If scope, acceptance criteria, or dependencies change, pause affected work,
+revise the whole ticket plan, obtain approval of that plan, and commit it before
+resuming. Progress updates alone do not require renewed approval.
+
+## 4. Resume
+
+Reuse the existing epic directory. Read its stories, reviews, ticket plan, and
+approval history. Inspect Git history, active agents, worktrees, branches, and
+available check results. Reconcile recorded status with that evidence: completed
+tickets must be merged and verified. Identify active, ready, and blocked tickets
+before dispatching work; reuse existing worktrees and avoid duplicate assignments.
+If approval or verification cannot be established, recover that evidence or
+obtain the missing approval or verification before proceeding with affected work.

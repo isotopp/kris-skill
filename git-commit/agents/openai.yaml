@@ -1,0 +1,4 @@
+interface:
+  display_name: "Git Commit"
+  short_description: "Split focused commits and explain why they matter."
+  default_prompt: "Use $git-commit to split these changes into focused commits and write messages explaining why each is needed."
