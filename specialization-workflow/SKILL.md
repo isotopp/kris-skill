@@ -80,8 +80,10 @@ non-empty:
 
 ## 1. User stories
 
-Create the epic directory and write user stories with IDs, clear outcomes, and
-acceptance criteria in `user-stories.md`. Use the available TDD skill to suggest
+Create the epic directory. Begin `user-stories.md` with a **Problem statement**
+describing the user's need and an **Out of scope** section defining the epic's
+boundaries. Add stories with IDs, clear outcomes, and acceptance criteria.
+Use the available TDD skill to suggest
 behavior-level acceptance tests as completion evidence for code stories. Leave
 detailed test cases for ticket planning. Put relevant reviews there too, such as
 `security-review.md` or `refactoring-review.md`. Obtain approval of the whole story
@@ -97,6 +99,11 @@ Keep each ticket small enough to implement and review on its own, but complete
 enough to deliver its stated outcome. Identify shared-code conflicts separately
 from dependencies so independent tickets can run safely in parallel.
 
+For broad refactors, use expand–migrate–contract: add the new form alongside the
+old, migrate callers in bounded tickets, then remove the old form after every
+migration has merged. Keep each ticket and merged result green. If no safe split
+exists, propose one coherent refactor ticket and explain its size for approval.
+
 For code tickets, use the available TDD skill to define observable behavior,
 the public interface to cover, and concrete completion evidence: the behaviors
 tests must establish and the relevant checks. Saying only "follow TDD" is
@@ -108,7 +115,8 @@ Obtain approval of the whole ticket and verification plan, then commit
 
 ## 3. Implementation
 
-Use an epic integration branch. Dispatch independent, ready tickets to parallel
+Use an epic integration branch and record its starting commit in `tickets.md`.
+Dispatch independent, ready tickets to parallel
 agents, each in its own git worktree and branch based on the current integration
 branch. A ticket is ready when its prerequisites have merged and passed checks.
 Serialize tickets with shared-code conflicts. Give each agent its approved
@@ -133,7 +141,16 @@ If scope, acceptance criteria, or dependencies change, pause affected work,
 revise the whole ticket plan, obtain approval of that plan, and commit it before
 resuming. Progress updates alone do not require renewed approval.
 
-## 4. Resume
+## 4. Final review
+
+After all tickets have merged, use the `code-review` skill to review the whole
+epic from its recorded starting commit against the approved stories and ticket
+plan. Save the findings and their resolution in the epic's `code-review.md`.
+Address actionable findings through the same worktree, merge, verification, and
+cleanup process. Scope changes require the plan approval above. Complete the
+epic only after findings are resolved and the final relevant checks pass.
+
+## 5. Resume
 
 Reuse the existing epic directory. Read its stories, reviews, ticket plan, and
 approval history. Inspect Git history, active agents, worktrees, branches, and
@@ -142,3 +159,5 @@ tickets must be merged and verified. Identify active, ready, and blocked tickets
 before dispatching work; reuse existing worktrees and avoid duplicate assignments.
 If approval or verification cannot be established, recover that evidence or
 obtain the missing approval or verification before proceeding with affected work.
+For an epic with all tickets merged, check final-review evidence before declaring
+completion; finish any outstanding review or corrections.
