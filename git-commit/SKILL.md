@@ -1,28 +1,37 @@
 ---
 name: git-commit
-description: Create meaningfull git-commit descriptions when asked to commit a change.
+description: Split changes into focused commits and write messages that explain why. Use when asked to commit changes or draft commit messages.
 ---
 
-The project uses commit message that are structured as described below.
-Use this to create a commit message when asked to commit a change.
+# Focused commits
 
-# Useful `git commit` messages
+Read the diff and relevant task context. Group changes by the issue or purpose
+they serve. Split unrelated changes into separate commits, even within one file
+or ticket. Keep each fix or feature with the tests and docs needed to support it.
+When committing, stage only the files or hunks for that topic within the requested
+scope. When drafting messages, provide one message per proposed commit.
 
-A commit message consists of a title, a newline and an itemized list of changes.
+# Messages
 
-The title is a single line, at most 78 characters long.
-If the commit implements a ticket in an epic, the format is "epic slug: ticketnumber - ticket title".
-For example "authentication-improvements: 1 - basic config".
+Use a title of at most 78 characters, a blank line, and a short body.
 
-After a newline, the list of changes implemented by the ticket is listed as an itemized list.
-For example:
-- implement a username and password prompt.
-- create helper functions to read username and password.
-- validate the login with username and password.
+- State the intended outcome in the title. For an epic ticket, use
+  `epic-slug: ticket-number - outcome`; shorten the slug or wording as needed
+  while keeping the ticket identifiable. Otherwise, use a plain outcome title.
+- Explain why the change is needed and how it improves behavior. Include a
+  tradeoff or constraint when it explains the chosen approach. Ground claims in
+  the diff and task context; if the reason is unclear, ask rather than invent it.
+- Use plain words and active voice. Include implementation details, file paths,
+  or line references only when they help explain the reason. Use bullets only
+  for distinct supporting points.
 
-The list of changes should come from the source, and be structurally driven by the ticket.
+Example:
 
-Items should be enriched by filename and line references.
-- create helper function fondle() (src/module/file.py:17-33)
-- create helper module fondle (src/module/fondle.py)
+```text
+Keep users signed in through brief network outages
+
+A failed refresh request cleared the session even when credentials were still
+valid. Retain the session on network errors so a brief outage does not force
+users to sign in again.
+```
 
