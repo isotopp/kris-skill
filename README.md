@@ -1,6 +1,6 @@
 # kris-skills
 
-Three [Agent Skills](https://agentskills.io/specification) I use every day with
+[Agent Skills](https://agentskills.io/specification) I use with
 coding and writing agents. Each skill is a directory containing a `SKILL.md` —
 frontmatter with a `name` and a routing `description`, then direct instructions —
 which is the portable form of the Agent Skills specification. Agents advertise
@@ -16,7 +16,7 @@ one config per tool. Symlink each skill so `git pull` is the only upgrade step:
 
 ```bash
 mkdir -p ~/.agents/skills
-for s in git-commit orwell specialization-workflow; do
+for s in git-commit orwell specialization-workflow story-project; do
   ln -s ~/Source/kris-skills/$s ~/.agents/skills/$s
 done
 ```
@@ -29,9 +29,10 @@ working directory up through its ancestors, stopping at the repository root.
 
 ## Using
 
-Describe the task in plain language — "commit these changes", "give this chapter
-an Orwell pass", "plan this epic as tickets" — and the agent selects the skill
-from its description. If routing misses, invoke it explicitly, for example
+Describe the task in plain language. Examples include "commit these changes",
+"give this chapter an Orwell pass", "plan this epic as tickets", and "extract
+the beats from chapter 3". The agent selects the skill from its description.
+If routing misses, invoke it explicitly, for example
 `/skill:orwell draft/final-chapter.md` in
 [pi](https://github.com/earendil-works/pi); other hosts have equivalent
 explicit invocations. `AGENTS.md` is the project-level
@@ -82,13 +83,19 @@ branch one at a time and re-verified, and closed by an epic-wide code review,
 with a resume path that reconciles recorded ticket status against git history,
 branches, and live worktrees.
 
+### story-project
+
+`story-project` plans, drafts, and revises fiction chapters, extracts scene and
+beat plans from a manuscript, and maintains character, world, and style bibles.
+It uses the manuscript project's existing files for continuity and includes
+templates for new bibles and chapter beat plans.
+
 ## Related skills not included here
 
 `specialization-workflow` expects `grill-me` or `grill-with-docs` as entry
 points and references `domain-modeling`, `code-review`, and whatever TDD skill
-the environment provides; `orwell` optionally uses `story-project`. Those are
-deliberately not vendored — install them alongside these if you want the full
-workflow. The `agents/openai.yaml` files are optional interface metadata
+the environment provides. Install those alongside these skills if you want the
+full workflow. The `agents/openai.yaml` files are optional interface metadata
 (display name, short description, default prompt) for hosts that read them;
 `SKILL.md` is the only file required for a skill to work.
 
