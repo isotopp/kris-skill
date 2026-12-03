@@ -1,0 +1,4 @@
+interface:
+  display_name: "Story Project"
+  short_description: "Plan, draft, and revise chapters scene by scene."
+  default_prompt: "Use $story-project to condense chapter 3 into scenes and beats."

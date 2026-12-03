@@ -95,9 +95,9 @@ templates for new bibles and chapter beat plans.
 `specialization-workflow` expects `grill-me` or `grill-with-docs` as entry
 points and references `domain-modeling`, `code-review`, and whatever TDD skill
 the environment provides. Install those alongside these skills if you want the
-full workflow. The `agents/openai.yaml` files are optional interface metadata
-(display name, short description, default prompt) for hosts that read them;
-`SKILL.md` is the only file required for a skill to work.
+full workflow. Each skill also carries an `agents/openai.yaml` of optional
+interface metadata (display name, short description, default prompt) for hosts
+that read it; `SKILL.md` is the only file required for a skill to work.
 
 ## License
 

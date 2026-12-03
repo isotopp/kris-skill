@@ -1,0 +1,4 @@
+interface:
+  display_name: "Orwell"
+  short_description: "Cut clutter with Orwell's six rules, keep the voice."
+  default_prompt: "Use $orwell to give this prose file an Orwell pass without costing its voice, cadence, or meaning."
