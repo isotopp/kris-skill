@@ -6,7 +6,9 @@ frontmatter with a `name` and a routing `description`, then direct instructions 
 which is the portable form of the Agent Skills specification. Agents advertise
 each skill by name and description, then load its full body only when a task
 matches, so adding skills here costs almost nothing in context until one is
-actually needed.
+actually needed. The larger skills link out from `SKILL.md` to `references/`
+procedure files and `assets/` templates, which the agent reads only when the
+task needs them.
 
 ## Installing
 
@@ -30,14 +32,14 @@ working directory up through its ancestors, stopping at the repository root.
 ## Using
 
 Describe the task in plain language. Examples include "commit these changes",
-"give this chapter an Orwell pass", "plan this epic as tickets", and "extract
-the beats from chapter 3". The agent selects the skill from its description.
-If routing misses, invoke it explicitly, for example
-`/skill:orwell draft/final-chapter.md` in
+"give this chapter an Orwell pass", "plan this epic as tickets", "extract the
+beats from chapter 3", and "draft chapter 4 from its beats". The agent selects
+the skill from its description. If routing misses, invoke it explicitly, for
+example `/skill:orwell draft/final-chapter.md` in
 [pi](https://github.com/earendil-works/pi); other hosts have equivalent
-explicit invocations. `AGENTS.md` is the project-level
-hook: it tells agents that epic planning sessions with `grill-me` or
-`grill-with-docs` in this repository also apply `specialization-workflow`.
+explicit invocations. `AGENTS.md` is the project-level hook: it tells agents
+that epic planning sessions with `grill-me` or `grill-with-docs` in this
+repository also apply `specialization-workflow`.
 
 ## The skills
 
@@ -85,10 +87,28 @@ branches, and live worktrees.
 
 ### story-project
 
-`story-project` plans, drafts, and revises fiction chapters, extracts scene and
-beat plans from a manuscript, and maintains character, world, and style bibles.
-It uses the manuscript project's existing files for continuity and includes
-templates for new bibles and chapter beat plans.
+`story-project` works fiction at the level of scene and beat. It plans new
+chapters, condenses existing chapters into beat plans, drafts prose from those
+plans, and revises prose against them, and it keeps the character, world, and
+style bibles current; each mode has its own steps and completion check in
+`references/chapter-workflows.md`. A scene is an action followed through
+conflict until something at stake changes, so each one records the POV
+character's objective, opposition, stakes, turning point, and the value change
+from entry to exit, and a beat is one action and reaction inside it. A beat
+plan is finished when the reconstruction test passes: a drafter could rebuild
+the scene's entry state, causal links, turning point, and exit state from the
+file alone, without inventing connective logic.
+
+Its diagnostics adapt Robert McKee's *Story*: complications that build through
+stronger opposition or fewer options, character revealed by choices under
+pressure, the genre promise and where to fulfill, defer, invert, or subvert it,
+and a controlling idea expressed through outcome. Bibles separate established
+canon from inference, proposals, and open questions, and consequential entries
+cite the chapter, scene, or user decision behind them. Starter bibles and a
+chapter beat template live in `assets/story/`. Planning, condensation, and
+revision commit only on request, one beat file or scene at a time; drafting
+commits each verified scene by default. Message bodies and repository
+conventions come from `git-commit`.
 
 ## Related skills not included here
 
