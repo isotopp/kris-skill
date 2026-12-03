@@ -1,0 +1,97 @@
+# kris-skills
+
+Three [Agent Skills](https://agentskills.io/specification) I use every day with
+coding and writing agents. Each skill is a directory containing a `SKILL.md` —
+frontmatter with a `name` and a routing `description`, then direct instructions —
+which is the portable form of the Agent Skills specification. Agents advertise
+each skill by name and description, then load its full body only when a task
+matches, so adding skills here costs almost nothing in context until one is
+actually needed.
+
+## Installing
+
+`~/.agents/skills/` is the shared, user-level skills location that conforming
+agents read, so a single install serves every agent on the machine rather than
+one config per tool. Symlink each skill so `git pull` is the only upgrade step:
+
+```bash
+mkdir -p ~/.agents/skills
+for s in git-commit orwell specialization-workflow; do
+  ln -s ~/Source/kris-skills/$s ~/.agents/skills/$s
+done
+```
+
+Directories containing `SKILL.md` are discovered recursively, so
+`ln -s ~/Source/kris-skills ~/.agents/skills/kris-skills` also works if you
+prefer one link. For a single repository, drop the same symlinks in that
+project's `.agents/skills/` instead; project skills are discovered from the
+working directory up through its ancestors, stopping at the repository root.
+
+## Using
+
+Describe the task in plain language — "commit these changes", "give this chapter
+an Orwell pass", "plan this epic as tickets" — and the agent selects the skill
+from its description. If routing misses, invoke it explicitly, for example
+`/skill:orwell draft/final-chapter.md` in
+[pi](https://github.com/earendil-works/pi); other hosts have equivalent
+explicit invocations. `AGENTS.md` is the project-level
+hook: it tells agents that epic planning sessions with `grill-me` or
+`grill-with-docs` in this repository also apply `specialization-workflow`.
+
+## The skills
+
+### git-commit
+
+`git-commit` turns a working tree into a set of focused commits, each carrying
+one purpose plus the tests and docs needed to support it. It reads the diff,
+groups changes by the issue they serve, splits unrelated changes into separate
+commits even inside one file or ticket, and stages only the files or hunks that
+belong to each topic. Messages state the intended outcome in a title of at most
+78 characters — `epic-slug: ticket-number - outcome` for epic tickets — over a
+short body that explains why the change is needed and any tradeoff behind the
+chosen approach, with every claim grounded in the diff or task context.
+
+### orwell
+
+`orwell` edits a prose file against Orwell's six rules of good writing: no tired
+figures of speech, shorter words where they will do, cut what can be cut, active
+voice, everyday English, and the sixth rule that outranks the other five — break
+any of them sooner than write something outright barbarous. It reads the whole
+target and its context first, optionally using `story-project` for story bibles
+and beat plans, and identifies the narrator's voice, point of view, tense,
+rhythm, and each speaker's manner before touching anything. Changes are made
+only where they buy clarity or economy without costing voice, cadence, nuance,
+or story meaning; sound prose is left alone, suspected factual errors are
+flagged rather than guessed at, and the revision is reread against the original
+with stiff or bland edits reverted.
+
+### specialization-workflow
+
+`specialization-workflow` is the orchestration layer for repository epic
+planning: it owns artifact locations under `developer/<YYYY-MM-DD>-<epic-slug>/`
+— user stories, tickets, ADRs, reviews, and the shared `developer/GLOSSARY.md` —
+along with the approval gates, while the grilling skills keep their own
+interview process. Its output becomes `user-stories.md` with a problem
+statement, an out-of-scope section, and stable IDs like `US-01`, approved and
+committed as a whole set, then derived into `tickets.md` where each ticket has
+one coherent outcome, acceptance criteria, explicit prerequisites, separately
+tracked shared-code conflicts, and a definition of done with concrete
+verification. Ready tickets are then dispatched to parallel agents in their own
+git worktrees, committed with `git-commit`, merged into an epic integration
+branch one at a time and re-verified, and closed by an epic-wide code review,
+with a resume path that reconciles recorded ticket status against git history,
+branches, and live worktrees.
+
+## Related skills not included here
+
+`specialization-workflow` expects `grill-me` or `grill-with-docs` as entry
+points and references `domain-modeling`, `code-review`, and whatever TDD skill
+the environment provides; `orwell` optionally uses `story-project`. Those are
+deliberately not vendored — install them alongside these if you want the full
+workflow. The `agents/openai.yaml` files are optional interface metadata
+(display name, short description, default prompt) for hosts that read them;
+`SKILL.md` is the only file required for a skill to work.
+
+## License
+
+GPL-3.0. See `LICENSE`.
