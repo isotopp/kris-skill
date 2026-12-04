@@ -18,7 +18,7 @@ one config per tool. Symlink each skill so `git pull` is the only upgrade step:
 
 ```bash
 mkdir -p ~/.agents/skills
-for s in git-commit orwell specialization-workflow story-project; do
+for s in git-commit orwell python-projects specialization-workflow story-project; do
   ln -s ~/Source/kris-skills/$s ~/.agents/skills/$s
 done
 ```
@@ -67,6 +67,27 @@ only where they buy clarity or economy without costing voice, cadence, nuance,
 or story meaning; sound prose is left alone, suspected factual errors are
 flagged rather than guessed at, and the revision is reread against the original
 with stiff or bland edits reverted.
+
+### python-projects
+
+`python-projects` is the convention layer for Python work: every project is
+`uv` managed with the `--package` src layout and one toolchain — pytest, ruff
+for lint and format, and ty for types. It states the gate those tools form
+(`uv run pytest`, `ruff check .`, `ruff format --check .`, `ty check`, plus
+`uv lock --check` whenever `pyproject.toml` changed), the layout they guard
+(`src/<package>/` with a `cli.py` entry point, flat `tests/` importing the
+installed package, `pyproject.toml` as the only config file, `uv.lock`
+committed), and the steps that scaffold a new project to a green gate. An
+invocation may swap a slot's tool, pyrefly for ty for example. `AGENTS.md` is
+templated in two halves, shared instructions for humans and agents first and
+agent-only notes after, carrying this repo's facts and its own instantiation of
+the gate while the conventions stay in the skill. Converting an existing repo —
+`setup.py`, `requirements.txt`, poetry, black, mypy, isort, flake8, a flat
+layout — is a separate sequence in `references/converting-to-uv.md`: inventory,
+recorded baseline, uv, `src` layout, config translation with the old files
+deleted, infrastructure rewrite, then a residue report grouped by rule so the
+human decides which rules survive on legacy code. CI, release automation, and
+loose single-file scripts are outside it.
 
 ### specialization-workflow
 

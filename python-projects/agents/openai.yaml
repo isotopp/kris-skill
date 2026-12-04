@@ -1,0 +1,4 @@
+interface:
+  display_name: "Python Projects"
+  short_description: "uv-managed Python projects with the src layout."
+  default_prompt: "Use $python-projects to scaffold a new uv-managed Python project with the --package src layout, pytest, ruff, and ty."
