@@ -131,11 +131,15 @@ Merge green tickets into the integration branch one at a time. Resolve conflicts
 and verify the merged result with the relevant checks before treating a ticket
 as complete or releasing its dependents. If integration fails, repair it before
 merging more work; retain the ticket's worktree and branch until checks pass.
+Require each ticket to deliver its report as a committed file in the epic
+directory on its own branch, and merge that commit with the work.
 
 After a successful merge and verification, delete that ticket's worktree and
-branch without archiving either. Limit cleanup to worktrees and branches created
-for this workflow, and preserve any unmerged work. Record ticket status and merge
-commits in `tickets.md`.
+branch without archiving either. Check first that everything worth keeping from
+the worktree is committed on its branch: a report, a note or a fixture that
+exists only there is gone with the directory, and cleanup will not warn. Limit
+cleanup to worktrees and branches created for this workflow, and preserve any
+unmerged work. Record ticket status and merge commits in `tickets.md`.
 
 If scope, acceptance criteria, or dependencies change, pause affected work,
 revise the whole ticket plan, obtain approval of that plan, and commit it before
