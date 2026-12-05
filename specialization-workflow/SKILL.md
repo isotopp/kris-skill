@@ -22,6 +22,7 @@ developer/
 └── YYYY-MM-DD-epic-slug/
     ├── user-stories.md
     ├── tickets.md
+    ├── demo.md (when operator-visible behavior changes)
     ├── adr/
     │   └── 0001-decision-title.md
     └── …reviews…
@@ -151,14 +152,35 @@ If scope, acceptance criteria, or dependencies change, pause affected work,
 revise the whole ticket plan, obtain approval of that plan, and commit it before
 resuming. Progress updates alone do not require renewed approval.
 
-## 4. Final review
+## 4. Final review and demo
 
 After all tickets have merged, use the `code-review` skill to review the whole
 epic from its recorded starting commit against the approved stories and ticket
 plan. Save the findings and their resolution in the epic's `code-review.md`.
 Address actionable findings through the same worktree, merge, verification, and
-cleanup process. Scope changes require the plan approval above. Complete the
-epic only after findings are resolved and the final relevant checks pass.
+cleanup process. Scope changes require the plan approval above.
+
+After findings are resolved and the final relevant checks pass, write `demo.md`
+in the epic directory if the epic changes operator-visible behavior. Use the
+approved stories and acceptance criteria to cover every new or changed feature
+an operator can exercise. Combine related features into realistic end-to-end
+scenarios where practical. Include:
+
+- The integration revision to start from, prerequisites, and required test data
+  or accounts.
+- Pasteable command blocks, with environment-specific values defined once up
+  front, and precise UI steps where applicable.
+- Expected outputs or state changes at each checkpoint, including failure or
+  recovery paths covered by the acceptance criteria.
+- Cleanup or reset steps so the operator can repeat the demo.
+
+Run the guide from its documented starting conditions and record the revision
+tested and results. Mark steps that require unavailable credentials, hardware,
+or access as awaiting operator verification and state what they require.
+
+Complete the epic once findings are resolved, final checks pass, and the demo
+guide is written and verified as far as available access allows, when applicable.
+Require operator sign-off only if the approved epic explicitly calls for it.
 
 ## 5. Resume
 
@@ -169,5 +191,5 @@ tickets must be merged and verified. Identify active, ready, and blocked tickets
 before dispatching work; reuse existing worktrees and avoid duplicate assignments.
 If approval or verification cannot be established, recover that evidence or
 obtain the missing approval or verification before proceeding with affected work.
-For an epic with all tickets merged, check final-review evidence before declaring
-completion; finish any outstanding review or corrections.
+For an epic with all tickets merged, apply the final review and demo completion
+criteria before declaring completion.
