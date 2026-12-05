@@ -99,6 +99,12 @@ Keep each ticket small enough to implement and review on its own, but complete
 enough to deliver its stated outcome. Identify shared-code conflicts separately
 from dependencies so independent tickets can run safely in parallel.
 
+Start `tickets.md` with a Mermaid dependency graph above the ticket list. Use
+`flowchart TB`. Label each node with its ticket ID and short title, including
+tickets with no dependencies. Draw arrows from each direct prerequisite to its
+dependent ticket. Update the graph whenever the ticket list or prerequisites
+change.
+
 For broad refactors, use expand–migrate–contract: add the new form alongside the
 old, migrate callers in bounded tickets, then remove the old form after every
 migration has merged. Keep each ticket and merged result green. If no safe split
