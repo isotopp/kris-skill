@@ -18,7 +18,7 @@ one config per tool. Symlink each skill so `git pull` is the only upgrade step:
 
 ```bash
 mkdir -p ~/.agents/skills
-for s in git-commit orwell python-projects specialization-workflow story-project; do
+for s in ansible git-commit orwell python-projects specialization-workflow story-project; do
   ln -s ~/Source/kris-skills/$s ~/.agents/skills/$s
 done
 ```
@@ -42,6 +42,19 @@ that epic planning sessions with `grill-me` or `grill-with-docs` in this
 repository also apply `specialization-workflow`.
 
 ## The skills
+
+### ansible
+
+`ansible` keeps configuration management simple, boring, and obvious. It follows
+the argument of [a 2016 talk](https://blog.koehntopp.info/2016/09/01/be-simple-be-boring-be-obvious/):
+infrastructure code should make decisions instead of delaying them. Config files
+are written literally in their own syntax, and a value becomes a variable only
+when it varies today, is secret, or must agree across files. When Ansible gets
+awkward, the agent stops and narrows the requirement, writes the result down, or
+moves the logic into a tested single-file `uv` script. The skill also covers one
+documented vault per project, the line between Ansible-owned and user-owned files,
+and a change procedure that starts from a clean `--check --diff`. It hands scripts
+that outgrow a single file to `python-projects`, so install the two together.
 
 ### git-commit
 

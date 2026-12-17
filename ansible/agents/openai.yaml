@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ansible"
+  short_description: "Simple, boring, obvious Ansible with literal config."
+  default_prompt: "Use $ansible to review these roles and make them simpler, more literal, and more obvious."
