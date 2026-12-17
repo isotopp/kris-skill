@@ -100,11 +100,50 @@ Keep each ticket small enough to implement and review on its own, but complete
 enough to deliver its stated outcome. Identify shared-code conflicts separately
 from dependencies so independent tickets can run safely in parallel.
 
-Start `tickets.md` with a Mermaid dependency graph above the ticket list. Use
-`flowchart TB`. Label each node with its ticket ID and short title, including
-tickets with no dependencies. Draw arrows from each direct prerequisite to its
-dependent ticket. Update the graph whenever the ticket list or prerequisites
-change.
+Start `tickets.md` with a Mermaid dependency graph, then a ticket table, then the
+ticket sections. Include every ticket in all three, and update them together
+whenever the ticket list or prerequisites change. Draw arrows from each direct
+prerequisite to its dependent ticket. Follow this template, keeping its styles
+and legend:
+
+````markdown
+```mermaid
+flowchart TB
+  T01["T-01: Parse config"] --> T02["T-02: Validate config"]
+  T01 --> T03["T-03: Document config"]
+
+  classDef done fill:#2da44e,stroke:#116329,color:#ffffff,stroke-width:1px
+  classDef inflight fill:#f5b942,stroke:#7d4e00,color:#000000,stroke-width:4px
+  classDef todo fill:#cf222e,stroke:#82071e,color:#ffffff,stroke-width:2px,stroke-dasharray:6 4
+  class T01 done
+  class T02 inflight
+  class T03 todo
+```
+
+🟢 done · 🔶 in flight · 🟥 not done
+
+| Ticket | Prerequisites | Merge commit |
+|---|---|---|
+| 🟢 [T-01: Parse config](#t-01) | none | `abc1234` |
+| 🔶 [T-02: Validate config](#t-02) | [T-01](#t-01) | |
+| 🟥 [T-03: Document config](#t-03) | [T-01](#t-01) | |
+
+<a id="t-01"></a>
+
+### T-01: Parse config
+````
+
+Give every ticket section an explicit anchor from its ID, so links survive title
+changes. Ticket status is one of:
+
+- **Not done:** not yet dispatched, whether ready or blocked.
+- **In flight:** from dispatch until the merged result passes its checks,
+  including while a failed integration is under repair.
+- **Done:** merged and verified.
+
+The table is the record of status; the graph's `class` lines mirror it. List
+several tickets as `class T01,T02 done`, and omit the line for a status no ticket
+has.
 
 For broad refactors, use expand–migrate–contract: add the new form alongside the
 old, migrate callers in bounded tickets, then remove the old form after every
@@ -129,6 +168,11 @@ branch. A ticket is ready when its prerequisites have merged and passed checks.
 Serialize tickets with shared-code conflicts. Give each agent its approved
 ticket, relevant context, acceptance criteria, and verification requirements.
 
+The coordinator alone edits `tickets.md`, on the integration branch, so parallel
+ticket branches do not conflict over it. Mark a ticket in flight when dispatching
+it, and done with its merge commit once the merged result is verified. Update the
+table and graph together and commit each status change.
+
 For code tickets, follow the available TDD skill. Run the required project
 checks; for documentation, research, and configuration tickets, perform the
 planned non-test verification without adding or running tests for those tickets.
@@ -146,7 +190,7 @@ branch without archiving either. Check first that everything worth keeping from
 the worktree is committed on its branch: a report, a note or a fixture that
 exists only there is gone with the directory, and cleanup will not warn. Limit
 cleanup to worktrees and branches created for this workflow, and preserve any
-unmerged work. Record ticket status and merge commits in `tickets.md`.
+unmerged work.
 
 If scope, acceptance criteria, or dependencies change, pause affected work,
 revise the whole ticket plan, obtain approval of that plan, and commit it before
@@ -187,8 +231,9 @@ Require operator sign-off only if the approved epic explicitly calls for it.
 Reuse the existing epic directory. Read its stories, reviews, ticket plan, and
 approval history. Inspect Git history, active agents, worktrees, branches, and
 available check results. Reconcile recorded status with that evidence: completed
-tickets must be merged and verified. Identify active, ready, and blocked tickets
-before dispatching work; reuse existing worktrees and avoid duplicate assignments.
+tickets must be merged and verified. Correct the table and graph in `tickets.md`
+where they disagree. Identify active, ready, and blocked tickets before
+dispatching work; reuse existing worktrees and avoid duplicate assignments.
 If approval or verification cannot be established, recover that evidence or
 obtain the missing approval or verification before proceeding with affected work.
 For an epic with all tickets merged, apply the final review and demo completion
