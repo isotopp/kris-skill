@@ -29,10 +29,10 @@ developer/
 ```
 
 Keep planning artifacts within the selected epic, except the shared project
-glossary at `developer/GLOSSARY.md`. These paths override `domain-modeling`'s
-default output paths during this workflow. Discover and reference existing
-glossaries and ADRs rather than duplicating or moving them. Later epics reference
-earlier ADRs when relevant.
+glossary at `developer/GLOSSARY.md` and the top-level `CHANGELOG.md`. These
+paths override `domain-modeling`'s default output paths during this workflow.
+Discover and reference existing glossaries and ADRs rather than duplicating or
+moving them. Later epics reference earlier ADRs when relevant.
 
 ## Grilling entry points
 
@@ -196,7 +196,7 @@ If scope, acceptance criteria, or dependencies change, pause affected work,
 revise the whole ticket plan, obtain approval of that plan, and commit it before
 resuming. Progress updates alone do not require renewed approval.
 
-## 4. Final review and demo
+## 4. Final review, demo, and changelog
 
 After all tickets have merged, use the `code-review` skill to review the whole
 epic from its recorded starting commit against the approved stories and ticket
@@ -222,8 +222,27 @@ Run the guide from its documented starting conditions and record the revision
 tested and results. Mark steps that require unavailable credentials, hardware,
 or access as awaiting operator verification and state what they require.
 
-Complete the epic once findings are resolved, final checks pass, and the demo
-guide is written and verified as far as available access allows, when applicable.
+Then add the epic's entry to `CHANGELOG.md` at the repository root, newest
+first; create the file with a one-line introduction if it is missing. Head the
+entry with the release version if the project has one, else the epic's date and
+title. Below the heading, link the epic directory and, if the epic has one, its
+`demo.md`. Write for the project's users and operators, not its developers: one
+short item per change, not per ticket, with no ticket IDs, linking documentation
+for details. Use these sections in this order, and omit empty ones:
+
+1. **Security:** fixed vulnerabilities and new protections.
+2. **⚠️ Action required:** breaking changes, migrations, and steps operators
+   must take. Number the steps when their order matters.
+3. **Features:** new or changed behavior that users can see.
+4. **Infrastructure and cleanup:** refactors, tooling, tests, and internal
+   changes.
+
+Put an item that fits several sections in the first one, and name any operator
+step it requires. Commit the entry on the integration branch.
+
+Complete the epic once findings are resolved, final checks pass, the changelog
+entry is committed, and the demo guide is written and verified as far as
+available access allows, when applicable.
 Require operator sign-off only if the approved epic explicitly calls for it.
 
 ## 5. Resume
@@ -236,5 +255,5 @@ where they disagree. Identify active, ready, and blocked tickets before
 dispatching work; reuse existing worktrees and avoid duplicate assignments.
 If approval or verification cannot be established, recover that evidence or
 obtain the missing approval or verification before proceeding with affected work.
-For an epic with all tickets merged, apply the final review and demo completion
-criteria before declaring completion.
+For an epic with all tickets merged, apply the final review, demo, and changelog
+completion criteria before declaring completion.
